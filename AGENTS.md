@@ -28,7 +28,7 @@ monorepo (ESM, `"type": "module"`) with `packages/use` (`@sigx/use`, the
 platform-agnostic seam — statically DOM-free: works on web, Lynx, SSR,
 terminal) and `packages/use-web` (`@sigx/use-web`, the web pack — re-exports
 the seam and adds SSR-safe DOM composables). `@sigx/use-lynx` follows the same
-recipe in the lynx repo. Tech stack: TypeScript (strict, built with tsgo —
+recipe in the lynx repo. Tech stack: TypeScript (strict, built with `tsc` —
 per-file ESM output, no bundler), Vitest (happy-dom), oxlint, size-limit.
 Published to npm under the `@sigx` scope.
 
@@ -166,13 +166,13 @@ agents the issue-first flow below is required.)
 
 ```bash
 pnpm install
-pnpm build       # tsgo build of packages/use (per-file ESM to dist/)
+pnpm build       # tsc build of packages/use (per-file ESM to dist/)
 pnpm test        # vitest run (unit tests + *.test-d.ts typing contracts)
 pnpm test -- <path>                # single test file/dir (substring match)
 pnpm test -- -t "name of test"     # single test by name (vitest -t)
 pnpm test:watch
 pnpm test:coverage
-pnpm typecheck        # tsgo (a fast TS compiler), config: tsconfig.json
+pnpm typecheck        # tsc (TypeScript 7), config: tsconfig.json
 pnpm typecheck:core   # proves @sigx/use is DOM-free (tsconfig.core.json:
                       # lib ES2022 only, packages/use only) — CI runs it too
 pnpm lint        # oxlint over packages/*/src
@@ -206,7 +206,7 @@ pnpm verify:pack # pack + install + import smoke of both entries
   `packages/use-web/src/use-mouse.ts`); shared helpers in
   `packages/use/src/shared/` (`shared/lifecycle.ts` is the ONLY file that may
   import `@sigx/runtime-core`, keeping the component-lifecycle dependency in
-  one seam). Relative imports carry explicit `.js` extensions — the tsgo build
+  one seam). Relative imports carry explicit `.js` extensions — the tsc build
   emits them verbatim and Node ESM requires them.
 - Cleanup convention: ALL teardown registers via `tryOnScopeDispose` (backed
   by reactivity's `onScopeDispose`), so composables dispose with the owning

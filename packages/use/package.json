@@ -20,8 +20,8 @@
     ],
     "sideEffects": false,
     "scripts": {
-        "build": "tsgo",
-        "dev": "tsgo --watch"
+        "build": "tsc",
+        "dev": "tsc --watch"
     },
     "keywords": [
         "sigx",
@@ -45,8 +45,8 @@
     "devDependencies": {
         "@sigx/reactivity": "catalog:",
         "@sigx/runtime-core": "catalog:",
-        "@types/node": "^25.9.1",
-        "typescript": "^6.0.3"
+        "@types/node": "^26.6.12",
+        "typescript": "^7.0.2"
     },
     "publishConfig": {
         "access": "public"
