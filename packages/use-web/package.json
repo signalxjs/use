@@ -16,8 +16,8 @@
     ],
     "sideEffects": false,
     "scripts": {
-        "build": "tsgo",
-        "dev": "tsgo --watch"
+        "build": "tsc",
+        "dev": "tsc --watch"
     },
     "keywords": [
         "sigx",
@@ -44,9 +44,9 @@
         "@sigx/runtime-core": "catalog:",
         "@sigx/runtime-dom": "catalog:",
         "@sigx/use": "workspace:^",
-        "@types/node": "^25.9.1",
+        "@types/node": "^26.6.12",
         "sigx": "catalog:",
-        "typescript": "^6.0.3"
+        "typescript": "^7.0.2"
     },
     "publishConfig": {
         "access": "public"
